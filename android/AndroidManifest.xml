@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.app.gravidade.studio" android:versionCode="9" android:versionName="2.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+  <application android:label="Gravidade" android:theme="@style/AppTheme" android:icon="@drawable/gravidade" android:allowBackup="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="false">
+    <activity android:name="br.app.gravidade.MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" android:windowSoftInputMode="adjustResize">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>
