@@ -1,0 +1,142 @@
+/* EMOM: o cartão claro é o treino pronto pra começar; o resto são superfícies índigo.
+   Botões, cápsulas, rodízio e campos vêm de app.css. */
+.emom-app{min-width:0}
+.emom-new{flex:none}
+.emom-min{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- cartão claro ---------- */
+.emom-hero{padding:20px}
+.emom-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.emom-hero-title{margin-top:12px;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere;text-wrap:balance}
+.emom-hero-meta{margin-top:6px;font-size:13px;font-weight:600;color:var(--mute);line-height:1.45}
+.emom-hero .caps{margin-top:16px}
+.emom-plan{margin-top:14px}
+.emom-plan p{margin-top:8px;font-size:12px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+.emom-plan .emom-plan-empty{margin:0;font-weight:500}
+.emom-loop-row{display:flex;align-items:center;gap:10px}
+.emom-loop-row .ribbon{flex:1}
+.emom-loop{display:grid;place-items:center;flex:none;color:var(--mute)}
+.emom-loop svg{width:20px;height:20px}
+.emom-mode-desc{font-size:13px;color:var(--faint);line-height:1.5}
+.emom-hero-actions{display:flex;gap:8px;margin-top:18px}
+.emom-hero-actions .btn-primary{flex:1;min-width:0}
+.emom-side{padding:0 18px}
+
+/* ---------- resumo da sessão que acabou ---------- */
+.emom-summary{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;padding:16px 8px 16px 16px}
+.emom-summary-copy{flex:1;min-width:0}
+.emom-summary h3{margin-top:2px;font-size:18px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.emom-summary-copy>p:last-child{margin-top:4px;font-size:13px;color:var(--mute);line-height:1.5}
+.emom-summary b{color:var(--ink);font-variant-numeric:tabular-nums}
+.emom-summary .icon-btn{margin-top:-6px}
+
+/* ---------- outros treinos ---------- */
+.emom-library{display:grid;gap:12px}
+.emom-card{padding:18px}
+.emom-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.emom-card-head h3{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere}
+.emom-card .cap{min-height:36px;font-size:13px}
+.emom-card .cap-n{width:24px;height:24px;font-size:11px}
+.emom-card-actions{display:flex;gap:4px;margin-top:14px}
+.emom-card-actions .btn-secondary{flex:1}
+
+/* ---------- histórico ---------- */
+.emom-history>li{display:flex;align-items:flex-start;gap:12px;padding:14px 16px}
+.emom-history>li+li{border-top:1px solid rgb(58 51 96/.7)}
+.emom-history .badge-icon{margin-top:2px}
+.emom-history-main{flex:1;min-width:0}
+.emom-history-main b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.emom-history-main p{margin-top:2px;font-size:12px;color:var(--mute);line-height:1.45}
+.emom-history-main .emom-history-recap{color:var(--faint)}
+.emom-record-time{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.emom-record-time b{font-size:15px;font-weight:700}
+.emom-record-time p{margin-top:2px;font-size:12px;color:var(--faint)}
+.emom-empty{display:flex;align-items:center;gap:14px;padding:18px}
+.emom-empty b{display:block;font-size:15px;font-weight:600}
+.emom-empty p{margin-top:2px;font-size:13px;color:var(--mute);line-height:1.45}
+.emom-persist{margin-top:20px}
+
+/* ---------- editor ---------- */
+.emom-editor-kicker{margin:0 0 2px;font-size:13px;color:var(--faint)}
+.emom-form{display:grid}
+.emom-overview{display:grid;gap:18px;padding:18px}
+.emom-overview .emom-plan{margin-top:-2px}
+.emom-order-head{margin:28px 0 4px}
+.emom-rule{padding:0 4px;margin-bottom:12px;font-size:13px;color:var(--faint);line-height:1.5}
+.emom-steps{display:grid;gap:12px}
+.emom-step{display:grid;gap:12px;padding:12px 12px 14px 14px}
+.emom-step-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.emom-step-title{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mute)}
+.emom-step-actions{display:flex;gap:2px}
+.emom-step-dose{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.emom-step-dose .stepper .icon-btn{width:40px;height:40px}
+.emom-step-dose .stepper{gap:4px}
+.emom-step-dose .stepper .input{width:56px;height:44px}
+.emom-step-dose .stepper-unit{min-width:24px;padding-left:2px}
+.emom-add{margin-top:12px;border-style:dashed}
+.emom-form .notice{margin-top:12px}
+.emom-editor-foot{display:grid;justify-items:center;gap:4px;margin-top:24px}
+.emom-delete{color:var(--danger)}
+.emom-delete:hover{color:var(--danger);background:rgb(255 154 138/.08)}
+
+/* ---------- cronômetro ---------- */
+.emom-timer{--phase:var(--accent-soft);--phase-track:#3a3157;display:grid;gap:16px}
+.emom-timer[data-phase=work]{--phase:var(--accent)}
+.emom-timer[data-phase=rest]{--phase:var(--violet-soft)}
+.emom-timer[data-phase=paused]{--phase:var(--mute)}
+.emom-timer[data-final]{--phase:var(--pink)}
+.emom-clock-card{padding:16px 20px 20px}
+.emom-timer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.emom-phase{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:999px;background:var(--phase);color:var(--on-accent);font-size:14px;font-weight:700;transition:background-color 200ms}
+.emom-phase-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:rgb(27 23 48/.14)}
+.emom-phase-icon svg{width:16px;height:16px}
+.emom-inline-clock{margin-top:14px}
+.emom-inline-clock [data-clock]{display:block;font-size:76px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;transition:color 200ms}
+.emom-timer[data-final] [data-clock]{color:var(--phase)}
+.emom-clock-caption{margin-top:6px;font-size:13px;color:var(--faint)}
+.emom-meter{--meter-remaining:100%;position:relative;height:14px;margin:16px 0 8px}
+.emom-meter-track{position:absolute;inset:0;overflow:hidden;border-radius:999px;background:var(--phase-track)}
+.emom-meter i{display:block;width:var(--meter-remaining);height:100%;border-radius:999px;background:var(--phase);transition:background-color 200ms}
+.emom-meter-ticks{position:absolute;inset:0;opacity:.8;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / 12 - 2px),var(--surface) calc(100% / 12 - 2px),var(--surface) calc(100% / 12))}
+.emom-meter [data-playhead]{position:absolute;top:-4px;bottom:-4px;left:clamp(2px,var(--meter-remaining),calc(100% - 2px));width:4px;border-radius:4px;background:var(--ink);transform:translateX(-50%)}
+.emom-meter-labels{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.emom-meter-labels b{color:var(--ink);font-weight:700}
+.emom-session{margin-top:16px}
+.emom-session .ribbon i{transition:opacity 300ms,transform 300ms}
+.emom-session .ribbon i[data-m=next]{opacity:.22}
+.emom-session .ribbon i[data-m=now]{transform:scaleY(1.5);box-shadow:0 0 0 1.5px var(--ink)}
+.emom-timer[data-mode=free] .emom-session .ribbon i{--c:var(--accent)}
+
+.emom-now{padding:20px}
+.emom-now-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.emom-now-routine{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:var(--mute)}
+.emom-now-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:12px}
+.emom-now-line h3{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+.emom-target{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--ink);color:var(--hero);font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.emom-now-hint{margin-top:10px;font-size:14px;color:var(--mute);line-height:1.45;min-height:1.45em}
+.emom-mode-hint{margin-top:4px;font-size:13px;color:var(--faint);line-height:1.45}
+.emom-upnext{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:13px;color:var(--faint)}
+.emom-upnext b{color:var(--ink);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.emom-now .btn{margin-top:16px}
+.emom-timer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.emom-free-toggle{justify-self:center;margin-top:-6px}
+
+@media(min-width:900px){
+  /* desktop: o treino à esquerda, o histórico numa coluna ao lado (Atlas: Hoje no desktop) */
+  .emom-columns{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 48px;align-items:start}
+  .emom-aside>.section:first-child{margin-top:0}
+  .emom-editor,.emom-timer{max-width:600px}
+}
+@media(max-width:380px){
+  .emom-hero-actions .btn{padding:0 14px;font-size:14px}
+  .emom-inline-clock [data-clock]{font-size:64px}
+}
+@media(prefers-reduced-motion:reduce){.emom-app *{animation:none!important;transition:none!important}}
+/* a unidade já está no seletor Reps / Segundos; no cartão do exercício o rótulo ao lado do número sobra */
+.emom-step-dose .stepper-unit{display:none}
+/* treino ligado a uma habilidade */
+.emom-linked{display:flex;align-items:center;gap:8px;margin:-4px 2px 14px;font-size:13px;color:var(--mute);line-height:1.45}
+.emom-linked b{color:var(--ink)}
+.emom-linked svg,.emom-card-link svg{width:16px;height:16px;flex:none;color:var(--accent-soft)}
+.emom-card-link{display:flex;align-items:center;gap:6px;margin:-6px 0 12px;font-size:12px;font-weight:600;color:var(--mute)}
+.emom-log{height:auto;min-height:44px;margin-top:10px;padding:8px 16px;white-space:normal;text-align:left;line-height:1.3}
