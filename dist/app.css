@@ -1,0 +1,197 @@
+@font-face{font-family:Sora;src:url('./sora.woff2') format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
+
+/*
+ * Gravidade 1.7 — um sistema só.
+ * Os tokens são os mesmos do Atlas (src/index.css): noite índigo, superfície, cartão claro pêssego,
+ * brasa e âmbar, raio de cartão 26 px, controles em pílula, Sora com tracking leve.
+ * tree.css e emom.css só fazem layout em cima destes componentes; nada de redefinir cor ou raio lá.
+ */
+:root{
+  color-scheme:dark;
+  --bg:#17142a;--surface:#241f3d;--raised:#2e2850;--raised-hover:#352e5c;--nav:#241f3df2;
+  --ink:#f6f3ff;--mute:#bdb6dd;--faint:#a49dc6;
+  --line:#3a3360;--line-soft:#3a336099;--control:#8e86b8;
+  --accent:#ff7a33;--accent-soft:#ffc94a;--on-accent:#1b1730;--focus:#ffc94a;
+  --success:#7be0a0;--violet:#8b6cff;--violet-soft:#b7a5ff;--pink:#ff4f7b;--danger:#ff9a8a;
+  --hero:#ffe4c9;--on-hero:#1b1730;--on-hero-mute:#5b4636;
+  --cta:linear-gradient(180deg,#ff8a47 0%,#ff7a33 55%,#ff7028 100%);--on-cta:#1b1730;
+  /* cores dos exercícios no rodízio do EMOM: a família do gradiente de progresso do Atlas */
+  --ex-0:#ff7a33;--ex-1:#8b6cff;--ex-2:#ff4f7b;--ex-3:#ffc94a;--ex-4:#7be0a0;
+  --radius-card:26px;--radius-inner:20px;--radius-field:16px;
+  --shadow-card:inset 0 1px 0 0 rgb(255 255 255/.04),0 18px 40px -26px rgb(0 0 0/.75);
+  --shadow-cta:inset 0 1px 0 0 rgb(255 255 255/.3),0 10px 26px -12px rgb(255 122 51/.6);
+  --shadow-nav:0 12px 32px rgb(0 0 0/.45);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --font:Sora,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --dock-h:62px;
+}
+
+/* Cartão claro: redefine os tokens no próprio cartão, então botão, chip e texto dentro dele já
+   saem nas cores certas sem classe nova (a mesma técnica do .surface-hero do Atlas). */
+.surface-hero{
+  --surface:var(--hero);--raised:#fff1e3;--raised-hover:#fff7ee;
+  --ink:var(--on-hero);--mute:var(--on-hero-mute);--faint:#6b5040;
+  --line:#94735a;--line-soft:#94735a59;--control:#8a6a52;
+  --accent:#d24a12;--accent-soft:#9c3a0a;--focus:var(--on-hero);
+  --cta:linear-gradient(var(--on-hero),var(--on-hero));--on-cta:var(--hero);
+  --shadow-cta:0 10px 24px -14px rgb(27 23 48/.6);
+  --ex-3:#d39614;--ex-4:#2f9e66;
+  background:var(--hero);color:var(--ink);
+}
+
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:where(button,a,[role=button]){-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:inherit}
+svg{display:block}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none!important}
+::selection{background:rgb(255 122 51/.38)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tabular{font-variant-numeric:tabular-nums}
+
+/* ---------- moldura ---------- */
+.skip{position:fixed;z-index:100;left:12px;top:10px;transform:translateY(-160%);background:var(--accent-soft);color:var(--on-accent);padding:8px 14px;border-radius:999px;font-weight:600}
+.skip:focus{transform:none}
+.shell{width:100%;max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 20px calc(var(--dock-h) + env(safe-area-inset-bottom) + 48px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;height:48px}
+.wordmark{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.wordmark span{color:var(--accent)}
+
+/* cabeçalho de tela: título à esquerda, um acessório à direita (Atlas: ScreenHeader row) */
+.screen-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 16px}
+.screen-title{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.screen-sub{margin-top:4px;font-size:14px;color:var(--mute)}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;font-weight:600;white-space:nowrap;user-select:none;text-decoration:none;
+  transition:transform 150ms var(--ease),background-color 150ms,color 150ms,border-color 150ms,opacity 150ms}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-md{height:44px;padding:0 16px;font-size:14px}
+.btn-lg{height:52px;padding:0 24px;font-size:15px}
+.btn-primary{background:var(--cta);color:var(--on-cta);font-weight:700;box-shadow:var(--shadow-cta)}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-secondary{background:var(--raised);border-color:var(--control);color:var(--ink)}
+.btn-secondary:hover{background:var(--raised-hover)}
+.btn-ghost{background:transparent;color:var(--mute)}
+.btn-ghost:hover{color:var(--ink);background:rgb(255 255 255/.04)}
+.btn-block{width:100%}
+
+.icon-btn{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--mute);
+  transition:transform 150ms var(--ease),background-color 150ms,color 150ms,border-color 150ms}
+.icon-btn:hover{color:var(--ink);background:rgb(255 255 255/.05)}
+.icon-btn:active:not(:disabled){transform:scale(.96)}
+.icon-btn:disabled{opacity:.35;pointer-events:none}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn.is-secondary{background:var(--raised);border-color:var(--control);color:var(--ink)}
+.icon-btn.is-secondary:hover{background:var(--raised-hover)}
+.icon-btn.is-lg{width:52px;height:52px}
+.icon-btn.is-sm{width:36px;height:36px}
+.icon-btn.is-sm svg{width:18px;height:18px}
+
+/* ---------- superfícies ---------- */
+.card{position:relative;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.card.surface-hero{border-color:transparent}
+.inset{background:var(--raised);border-radius:var(--radius-inner)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.section{margin-top:32px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 4px;margin-bottom:12px}
+.section-count{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* selo do cartão claro e selo de estado */
+.hero-chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--ink);color:var(--hero);font-size:12px;font-weight:600;white-space:nowrap}
+.surface-hero .hero-chip{color:var(--hero)}
+.state-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:var(--raised);color:var(--mute);font-size:12px;font-weight:600}
+.state-chip svg{width:14px;height:14px}
+
+/* círculo de ícone (Atlas: "Ponto de partida") */
+.badge-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:999px;background:rgb(255 122 51/.15);color:var(--accent-soft)}
+.badge-icon svg{width:20px;height:20px}
+.badge-icon.is-sm{width:36px;height:36px}
+.badge-icon.is-sm svg{width:18px;height:18px}
+.badge-icon.tone-success{background:rgb(123 224 160/.14);color:var(--success)}
+.badge-icon.tone-muted{background:var(--raised);color:var(--mute)}
+
+/* ---------- controle segmentado (Atlas: Hoje / Semana) ---------- */
+.seg{display:flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.seg>button,.seg>label{position:relative;flex:1;display:flex;align-items:center;justify-content:center;height:38px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--mute);
+  font-size:14px;font-weight:600;white-space:nowrap;transition:transform 150ms var(--ease),background-color 150ms,color 150ms}
+.seg>button:hover,.seg>label:hover{color:var(--ink)}
+.seg>button:active,.seg>label:active{transform:scale(.97)}
+.seg>button[aria-pressed=true],.seg>label[data-on]{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-card)}
+.surface-hero .seg>button[aria-pressed=true]{color:var(--hero)}
+.seg>label:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.seg>label:focus-within:not(:has(:focus-visible)){outline:none}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg.is-compact>button,.seg.is-compact>label{height:32px;font-size:13px;padding:0 12px}
+
+/* ---------- campos ---------- */
+.field{display:grid;gap:8px;min-width:0}
+.field-label{font-size:13px;color:var(--mute)}
+.input{width:100%;height:48px;min-width:0;padding:0 16px;border:1px solid var(--control);border-radius:var(--radius-field);background:var(--raised);color:var(--ink);font-size:16px;outline-offset:1px}
+.input::placeholder{color:var(--faint)}
+.input:focus{border-color:var(--accent)}
+/* passo: [−] valor [+], tátil no polegar */
+.stepper{display:flex;align-items:center;gap:5px}
+.stepper .input{width:72px;padding:0 6px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.stepper .input::-webkit-inner-spin-button,.stepper .input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stepper-unit{min-width:34px;font-size:13px;color:var(--mute)}
+
+.notice{padding:12px 16px;border-radius:var(--radius-field);border:1px solid rgb(255 154 138/.45);background:rgb(255 154 138/.08);color:var(--ink);font-size:13px;line-height:1.5}
+
+/* ---------- mascote: segura a borda do cartão claro e espia por cima, como numa barra ---------- */
+.mascot{position:absolute;z-index:2;right:18px;width:80px;height:auto;top:-44px;pointer-events:none;overflow:visible}
+.has-mascot{margin-top:40px}
+@media(prefers-reduced-motion:no-preference){
+  .mascot-head{animation:mascot-pull 820ms cubic-bezier(.3,1.35,.5,1) 120ms both}
+}
+@keyframes mascot-pull{from{transform:translateY(26px)}to{transform:none}}
+
+/* ---------- rodízio minuto a minuto (EMOM) ---------- */
+.ribbon{display:flex;gap:var(--rgap,3px);height:10px}
+.ribbon i{flex:1;min-width:1px;border-radius:3px;background:var(--c,var(--line))}
+.ribbon[data-dense]{height:8px}
+.ribbon[data-dense] i{border-radius:1.5px}
+.ex-0{--c:var(--ex-0)}.ex-1{--c:var(--ex-1)}.ex-2{--c:var(--ex-2)}.ex-3{--c:var(--ex-3)}.ex-4{--c:var(--ex-4)}
+
+/* cápsula de exercício: número na cor do rodízio, nome, dose */
+.caps{display:flex;flex-wrap:wrap;gap:6px}
+.cap{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px 0 5px;border:1px solid var(--line-soft);border-radius:999px;background:var(--raised);font-size:14px;color:var(--mute);max-width:100%}
+.cap>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap b{font-weight:700;color:var(--ink);white-space:nowrap}
+.cap-n{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:999px;background:var(--c);color:var(--on-accent);font:700 12px/1 var(--font);font-style:normal}
+
+/* ---------- dock flutuante: curto, centrado, cápsula ativa que ocupa o item inteiro ---------- */
+.dock{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);transition:transform 200ms var(--ease),opacity 200ms}
+.dock-track{position:relative;display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--nav);box-shadow:var(--shadow-nav),inset 0 1px 0 rgb(255 255 255/.06),inset 0 0 0 1px rgb(255 255 255/.04);
+  -webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3)}
+.dock-marker{position:absolute;z-index:0;top:5px;bottom:5px;left:var(--mx,5px);width:var(--mw,0);border-radius:999px;background:var(--cta);box-shadow:var(--shadow-cta)}
+.dock-track[data-ready] .dock-marker{transition:left 260ms var(--ease),width 260ms var(--ease)}
+.dock-tab{position:relative;z-index:1;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 17px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:14px;font-weight:600;letter-spacing:-.005em;touch-action:manipulation;user-select:none;transition:color 200ms,transform 150ms var(--ease)}
+.dock-tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dock-tab:hover{color:var(--ink)}
+.dock-tab:active{transform:scale(.97)}
+.dock-tab[aria-selected=true]{color:var(--on-accent);font-weight:700}
+.dock-tab[aria-selected=true] svg{stroke-width:2.2}
+.dock-tab:focus-visible{outline-offset:-3px}
+/* digitando no celular, a barra sai do caminho do teclado */
+@media(min-width:900px){.shell{max-width:1040px;padding-inline:40px}}
+body[data-typing] .dock{transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none}
+
+/* entrada das telas e dos cartões */
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rise{animation:rise 260ms var(--ease) both}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
