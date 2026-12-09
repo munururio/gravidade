@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17142a">
+<meta name="description" content="Árvore de habilidades e cronômetro de calistenia.">
+<title>gravidade.</title>
+<link rel="icon" href="./marca.svg" type="image/svg+xml">
+<link rel="preload" href="./sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./skills.css">
+<link rel="stylesheet" href="./emom.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<main class="shell" id="conteudo" tabindex="-1">
+ <header class="topbar"><span class="wordmark" aria-label="Gravidade">gravidade<span>.</span></span></header>
+ <section id="painel-habilidades" role="tabpanel" aria-labelledby="tab-habilidades"><div id="tree-root"></div></section>
+ <section id="painel-emom" role="tabpanel" aria-labelledby="tab-emom" hidden><div id="emom-root"></div></section>
+</main>
+<nav class="dock" aria-label="Navegação principal">
+ <div class="dock-track" role="tablist" aria-label="Áreas do aplicativo">
+  <span class="dock-marker" aria-hidden="true"></span>
+  <button class="dock-tab" id="tab-habilidades" type="button" role="tab" aria-selected="true" aria-controls="painel-habilidades" data-tab="habilidades"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19 9.5 8l3.5 5.5L15.5 10 21 19Z"/><path d="m7.6 11.3 1.9 1.4 1.6-1.6"/></svg><span>Habilidades</span></button>
+  <button class="dock-tab" id="tab-emom" type="button" role="tab" aria-selected="false" aria-controls="painel-emom" data-tab="emom" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M18.5 6.5l1.5-1.5"/></svg><span>Treinos</span></button>
+ </div>
+</nav>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
